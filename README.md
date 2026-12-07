@@ -1,6 +1,9 @@
 Read Me Notes for Peak NDVI Fitting and Gap Filling
+
 Ben Helmken with Claude
+
 November 17, 2026 
+
 Goal: Get one standardized peak NDVI value (and peak date) for every plot in every year, so peak greenness can be compared across the whole time series. We can’t just take the highest weekly value, because the sampling schema changed between 2009 and 2026 (all 48 plots every week in some years, half of the plots each week in others) and a few years have large gaps. The highest measured value depends on how often a plot was visited, so we fit a peak instead. This is done in the R script “NDVI_PeakFitting_PeakGapfilling_2026_BH.R”.
 
 shared/CEFNS/BIO/ECOSS/Schuur Lab/2020 New_Shared_Files/DATA/CiPEHR & DryPEHR/NDVI/Programs and files for interannual analysis/Fitting_and_Gapfilling_2026_BH/NDVI_PeakFitting_PeakGapfilling_2026_BH.R
