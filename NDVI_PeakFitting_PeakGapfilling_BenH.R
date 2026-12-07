@@ -1,5 +1,5 @@
 #############################################    Ben Helmken Fall 2026   ##############################################
-#########################################    Fitting and Gap filling Peak NDVI   #########################################
+####################################    Fitting and Gap filling Peak NDVI at CiPEHR  #########################################
  
 # load libraries
 library(dplyr)
@@ -8,12 +8,12 @@ library(purrr)
 library(ggplot2)
 library(lubridate)
 library(tibble)
+library(conflicted)
 
 # reset environment
 rm(list=ls())
 
 # Avoid masking important library commands
-library(conflicted)
 conflicts_prefer(
   dplyr::select, 
   dplyr::filter, 
@@ -23,24 +23,23 @@ conflicts_prefer(
   dplyr::summarize,
   dplyr::count, 
   dplyr::rename, 
-  lubridate::yday
-)
+  lubridate::yday)
 
-## GOAL: Fit curves to estimate peak ndvi in a standardized way for each year
+## GOAL: Fit curves to estimate peak ndvi at CiPEHR in a standardized way for each year's growing season
 ## in years with too few data, gap fill using adjacent year's to estimate parameters
 
-##############################################   Directories    ################################################################
+##############################################   Directory    ################################################################
+# Note: set dir to wherever the input and output files should be located.
 
-dir <- "/Volumes/shared/CEFNS/BIO/ECOSS/Schuur Lab/2020 New_Shared_Files"
-localDir <- "/Users/benhelmken/Desktop"
+dir <- "/Volumes/shared/cefns/bio/ecoss/Schuur Lab/2020 New_Shared_Files/DATA/CiPEHR & DryPEHR/NDVI/Programs and files for interannual analysis/CiPEHR_Peak_NDVI_Curve_Fitting"
 
 ##############################################   Import Data    ################################################################
 
-ndvi_all <- read.csv(file.path(dir, "DATA/CiPEHR & DryPEHR/NDVI/2026/EML_AK_CiPEHR_NDVI_2009_2026.csv")) |> 
+ndvi_all <- read.csv(file.path(dir, "EML_AK_CiPEHR_NDVI_2009_2026.csv")) |> 
   mutate(date = as.Date(date)) |> 
   ## NOTE
-  ## For 2013 there are 8 duplicates, first duplicate ndvi matches original excel sheet,
-  ## For 2019 there is 1 duplicate,  first duplicate ndvi matches original excel sheet,
+  ## For 2013 there are 8 duplicates, first duplicate in "ndvi" row matches original excel sheet,
+  ## For 2019 there is 1 duplicate,  first duplicate in "ndvi" row matches original excel sheet,
   #
   # deleting 9 second duplicates for analysis, not a long-term solution...
   dplyr::distinct(dplyr::across(dplyr::all_of(c("year", "fence", "SW", "WW", "plot", "date"))), .keep_all = TRUE)
@@ -712,11 +711,7 @@ ndvi_peaks_save <- ndvi_peaks |>
 
 ## Save data
 write.csv(ndvi_peaks_save,
-          file.path(dir, "DATA/CiPEHR & DryPEHR/NDVI/Programs and files for interannual analysis/Permafrost_Recovery_2026_BH/ndvi_peaks_gapfilled.csv"),
-          row.names = FALSE)
-
-write.csv(ndvi_peaks_save,
-          file.path(dir, "DATA/CiPEHR & DryPEHR/NDVI/Programs and files for interannual analysis/Fitting_and_Gapfilling_2026_BH/ndvi_peaks_gapfilled.csv"),
+          file.path(dir, "ndvi_peaks_gapfilled.csv"),
           row.names = FALSE)
 
 ############################################################################################################
