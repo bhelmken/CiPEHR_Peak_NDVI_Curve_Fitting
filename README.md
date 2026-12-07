@@ -54,5 +54,4 @@ Main output columns:
 •	fit_flag: why a fit is odd or missing (NA when there is nothing to report). “imputed from reference plots” marks the 2019 plots that were not measured and were built from the reference plots.
 •	peak_gapfill: TRUE where fit_peak was gap filled (in 2019 this includes the 11 reference plots and the imputed plots). (flooded_gapfill is different: it marks weekly values gap filled for the flooded plots.)
  
-Files: Input is NDVI/2026/EML_AK_CiPEHR_NDVI_2009_2026.csv. Output is ndvi_peaks_gapfilled.csv, saved in NDVI/Programs and files for interannual analysis/Permafrost_Recovery_2026_BH. In 2019, plots with no visits have one placeholder row (ndvi and date are NA) to carry their imputed peak, so filter out rows where ndvi is NA before using the file for anything other than peaks.
-<img width="468" height="656" alt="image" src="https://github.com/user-attachments/assets/cf3e5aea-47e8-4080-9696-34d723f27c0e" />
+Files: Input EML_AK_CiPEHR_NDVI_2009_2026.csv. Output is ndvi_peaks_gapfilled.csv. In 2019, plots with no visits have one placeholder row (ndvi and date are NA) to carry their imputed peak, so filter out rows where ndvi is NA before using the file for anything other than peaks.
